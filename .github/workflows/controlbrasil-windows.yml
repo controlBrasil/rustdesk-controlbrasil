@@ -33,8 +33,8 @@ jobs:
       fail-fast: false
       matrix:
         variant:
-          - { name: cliente, exe: ControlBrasilSuporte.exe }
-          - { name: tecnico, exe: ControlBrasilTecnico.exe }
+          - { name: cliente, app: ControlBrasilSuporte, exe: ControlBrasilSuporte.exe }
+          - { name: tecnico, app: ControlBrasilTecnico, exe: ControlBrasilTecnico.exe }
     steps:
       - name: Export GitHub Actions cache environment variables
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
@@ -161,10 +161,12 @@ jobs:
       - name: Build self-extracted executable
         shell: bash
         run: |
+          # The installer copies this folder and looks for <app name>.exe, so the program takes that name.
+          mv ./rustdesk/rustdesk.exe ./rustdesk/${{ matrix.variant.app }}.exe
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/${{ matrix.variant.app }}.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/${{ matrix.variant.exe }}
