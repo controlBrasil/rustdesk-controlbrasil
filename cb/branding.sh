@@ -5,7 +5,7 @@
 #
 #   bash cb/branding.sh cliente  -> ControlBrasilSuporte, for the customers: only receives
 #                                   connections (window with just the logo, the ID and the password)
-#                                   and runs without installing (no install card).
+#                                   with an "Install" button only (no UAC text).
 #   bash cb/branding.sh tecnico  -> ControlBrasilTecnico, for the Control Brasil team: full window.
 #
 # Both hide the small "powered by RustDesk" line; the credits and the license stay in "About".
@@ -15,7 +15,7 @@ CONFIG="libs/hbb_common/src/config.rs"
 case "$VARIANT" in
   cliente)
     APP_NAME="ControlBrasilSuporte"
-    HARD='("conn-type".to_owned(), "incoming".to_owned()), ("disable-installation".to_owned(), "Y".to_owned())'
+    HARD='("conn-type".to_owned(), "incoming".to_owned())'
     ;;
   tecnico)
     APP_NAME="ControlBrasilTecnico"
